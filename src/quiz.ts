@@ -49,6 +49,10 @@ export function makeDraft(c: Category): DraftQuestion {
  const count = c.kind === 'rank' ? 5 : 1;
  return {id:c.id,title:c.title,prompt:c.prompt,kind:c.kind,count,correct:Array(count).fill(''),decoys:Array(c.kind === 'rank' ? count : 3).fill('')};
 }
+export const DEFAULT_CATEGORY_IDS = ['artists','songs','genres','albums','minutes','age'] as const;
+export function makeDefaultDraft(): Draft {
+ return {owner:'',year:2026,questions:DEFAULT_CATEGORY_IDS.map(id=>makeDraft(categories.find(c=>c.id===id)!))};
+}
 export function resize(q: DraftQuestion, count: number): DraftQuestion {
  const n = q.kind === 'rank' ? Math.min(5,Math.max(1,count)) : 1;
  return {...q,count:n,correct:Array.from({length:n},(_,i)=>q.correct[i]??''),decoys:Array.from({length:q.kind==='rank'?n:3},(_,i)=>q.decoys[i]??'')};
